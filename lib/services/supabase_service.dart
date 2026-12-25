@@ -683,6 +683,19 @@ class SupabaseService {
     return rows.map((r) => HuntCatch.fromMap(r)).toList();
   }
 
+  Future<Map<String, String>> fetchHunterNames(Set<String> userIds) async {
+    if (userIds.isEmpty) return const {};
+
+    final rows = await _client
+        .from('profiles')
+        .select('id, username')
+        .inFilter('id', userIds.toList());
+    return {
+      for (final row in rows)
+        row['id'] as String: row['username'] as String? ?? '',
+    };
+  }
+
   // ---------------------------------------------------------------------
   // HUNTING ZONES LAYER (Réserve / Amodié / Zones Ouvertes) + POIs
   // ---------------------------------------------------------------------

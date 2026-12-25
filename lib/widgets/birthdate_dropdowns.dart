@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../data/moroccan_cities.dart';
+import '../l10n/app_strings.dart';
+import '../providers/locale_provider.dart';
 
 /// Facebook-style day/month/year birthdate selector, shared between
 /// sign-up and profile editing. Reports the 3 parts individually via
 /// [onDayChanged]/[onMonthChanged]/[onYearChanged] so the parent can
 /// validate the combination (e.g. reject Feb 30) however it needs to.
-class BirthdateDropdownsRow extends StatelessWidget {
+class BirthdateDropdownsRow extends ConsumerWidget {
   final int? day;
   final int? month;
   final int? year;
@@ -25,7 +27,9 @@ class BirthdateDropdownsRow extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final language = ref.watch(localeProvider);
+    String tr(String key) => AppStrings.translate(key, language);
     final now = DateTime.now();
     final years = List<int>.generate(
       89,
@@ -36,7 +40,7 @@ class BirthdateDropdownsRow extends StatelessWidget {
       children: [
         Expanded(
           child: _SingleDropdown<int>(
-            hint: 'اليوم',
+            hint: tr('birth_day'),
             value: day,
             items: List.generate(31, (i) => i + 1),
             labelBuilder: (v) => '$v',
@@ -47,17 +51,17 @@ class BirthdateDropdownsRow extends StatelessWidget {
         Expanded(
           flex: 2,
           child: _SingleDropdown<int>(
-            hint: 'الشهر',
+            hint: tr('birth_month'),
             value: month,
             items: List.generate(12, (i) => i + 1),
-            labelBuilder: (v) => arabicMonths[v - 1],
+            labelBuilder: (v) => tr('month_$v'),
             onChanged: onMonthChanged,
           ),
         ),
         const SizedBox(width: 8),
         Expanded(
           child: _SingleDropdown<int>(
-            hint: 'السنة',
+            hint: tr('birth_year'),
             value: year,
             items: years,
             labelBuilder: (v) => '$v',
@@ -98,8 +102,9 @@ class _SingleDropdown<T> extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.06),
-        borderRadius: BorderRadius.circular(14),
+        color: const Color(0xFF16221B).withValues(alpha: .82),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: Colors.white.withValues(alpha: .1)),
       ),
       child: DropdownButtonHideUnderline(
         child: DropdownButton<T>(
@@ -109,7 +114,7 @@ class _SingleDropdown<T> extends StatelessWidget {
             hint,
             style: const TextStyle(color: Colors.white38, fontSize: 13),
           ),
-          dropdownColor: const Color(0xFF1C1F1A),
+          dropdownColor: const Color(0xFF102019),
           items: items
               .map(
                 (v) => DropdownMenuItem<T>(

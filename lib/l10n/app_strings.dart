@@ -176,7 +176,8 @@ class AppStrings {
     'group_hunt_subtitle': {
       'ar': 'ابدأ جلسة صيد جماعي وتتبع أعضاء فريقك مباشرة على الخريطة',
       'zgh': 'ⴱⴷⵓ ⵜⴰⵔⵎⵉⵜ ⵏ ⵓⵚⵢⴰⴷ ⵏ ⵜⵔⴰⴱⴱⵓⵜ ⵜⵟⵟⴻⴼⴹ ⵉⵎⵥⵍⴰ ⵏⵏⴻⵎ ⴳ ⵜⴽⴰⵕⴹⴰ',
-      'fr': 'Démarrez une session de chasse en groupe et suivez votre équipe en direct sur la carte',
+      'fr':
+          'Démarrez une session de chasse en groupe et suivez votre équipe en direct sur la carte',
       'en': 'Start a group hunt session and track your team live on the map',
     },
     'create_room': {
@@ -322,10 +323,14 @@ class AppStrings {
       'en': 'Could Not Get Location',
     },
     'location_failed_body': {
-      'ar': 'لم نتمكن من تحديد موقعك الحالي. تأكد من تفعيل خدمة الموقع (GPS) ومنح التطبيق إذن الوصول إليه، ثم حاول مرة أخرى.',
-      'zgh': 'ⵓⵔ ⵏⴻⵥⵎⵉⵔ ⴰⴷ ⵏⴰⴼ ⵜⴰⵏⵣⵖⵜ ⵏⵏⴻⵎ. ⵙⵙⴻⵏⵜⴰⵢ GPS ⴷ ⵜⵙⵉⵔⴰ ⵏ ⵓⵙⵏⴻⵃⵍⴻⵙ, ⵙⵓⵍ ⵄⴰⵡⴻⴷ ⴰⵔⵎ.',
-      'fr': "Impossible de déterminer votre position actuelle. Assurez-vous que le GPS est activé et que l'application a la permission d'y accéder, puis réessayez.",
-      'en': "We couldn't determine your current location. Make sure GPS is enabled and the app has location permission, then try again.",
+      'ar':
+          'لم نتمكن من تحديد موقعك الحالي. تأكد من تفعيل خدمة الموقع (GPS) ومنح التطبيق إذن الوصول إليه، ثم حاول مرة أخرى.',
+      'zgh':
+          'ⵓⵔ ⵏⴻⵥⵎⵉⵔ ⴰⴷ ⵏⴰⴼ ⵜⴰⵏⵣⵖⵜ ⵏⵏⴻⵎ. ⵙⵙⴻⵏⵜⴰⵢ GPS ⴷ ⵜⵙⵉⵔⴰ ⵏ ⵓⵙⵏⴻⵃⵍⴻⵙ, ⵙⵓⵍ ⵄⴰⵡⴻⴷ ⴰⵔⵎ.',
+      'fr':
+          "Impossible de déterminer votre position actuelle. Assurez-vous que le GPS est activé et que l'application a la permission d'y accéder, puis réessayez.",
+      'en':
+          "We couldn't determine your current location. Make sure GPS is enabled and the app has location permission, then try again.",
     },
     'boar_weight_header': {
       'ar': 'وزن الخنزير البري 🐗',
@@ -436,10 +441,14 @@ class AppStrings {
       'en': '{n} catch(es) logged successfully ✅',
     },
     'congrats_badge_message': {
-      'ar': 'مبروك يا بطل! 🥳 لقد حصلت على وسام {badge} لـ {species} بعد وصولك إلى {count} طريدة!',
-      'zgh': 'ⵜⴰⵏⵎⵎⵉⵔⵜ ⴰ ⴰⵎⴰⵀⵉⵔ! 🥳 ⵜⴻⵜⵜⵡⴻⵜ ⴰⵙⵙⴰⵖ {badge} ⵏ {species} ⵎⵏⵏⴻⴽ ⵜⵓⵙⵉⴷ ⵖⴻⵔ {count}!',
-      'fr': "Bravo champion ! 🥳 Vous avez obtenu la médaille {badge} pour {species} en atteignant {count} prises !",
-      'en': "Congrats, champion! 🥳 You earned the {badge} badge for {species} after reaching {count} catches!",
+      'ar':
+          'مبروك يا بطل! 🥳 لقد حصلت على وسام {badge} لـ {species} بعد وصولك إلى {count} طريدة!',
+      'zgh':
+          'ⵜⴰⵏⵎⵎⵉⵔⵜ ⴰ ⴰⵎⴰⵀⵉⵔ! 🥳 ⵜⴻⵜⵜⵡⴻⵜ ⴰⵙⵙⴰⵖ {badge} ⵏ {species} ⵎⵏⵏⴻⴽ ⵜⵓⵙⵉⴷ ⵖⴻⵔ {count}!',
+      'fr':
+          "Bravo champion ! 🥳 Vous avez obtenu la médaille {badge} pour {species} en atteignant {count} prises !",
+      'en':
+          "Congrats, champion! 🥳 You earned the {badge} badge for {species} after reaching {count} catches!",
     },
 
     // --- Map screen: search & modals -----------------------------------
@@ -472,6 +481,48 @@ class AppStrings {
       'zgh': 'ⵓⵔ ⵢⴻⵥⵎⵉⵔ ⴰⴷ ⵢⵙⵙⵉⵍⵢ ⵜⵉⵡⵍⴰⴼⵉⵏ',
       'fr': 'Échec du téléchargement des photos',
       'en': 'Failed to upload photos',
+    },
+    'hunt_records': {
+      'ar': 'سجلات الصيد',
+      'zgh': 'ⵉⵙⵙⵓⵖⴰⵍ ⵏ ⵓⵚⵢⴰⴷ',
+      'fr': 'Carnet de chasse',
+      'en': 'Hunt records',
+    },
+    'hunts_at_location': {
+      'ar': 'طرائد في هذا الموقع',
+      'zgh': 'ⵜⵉⵡⵓⵔⵉⵡⵉⵏ ⴳ ⵓⴷⵖⴰⵔ ⴰⴷ',
+      'fr': 'prises à cet endroit',
+      'en': 'hunts at this location',
+    },
+    'hunter_label': {
+      'ar': 'القناص',
+      'zgh': 'ⴰⵎⵚⵢⴰⴷ',
+      'fr': 'Chasseur',
+      'en': 'Hunter',
+    },
+    'hunt_date_label': {
+      'ar': 'تاريخ الصيد',
+      'zgh': 'ⴰⵣⵎⵣ ⵏ ⵓⵚⵢⴰⴷ',
+      'fr': 'Date de chasse',
+      'en': 'Hunt date',
+    },
+    'hunter_name_unavailable': {
+      'ar': 'قناص MoroHunt',
+      'zgh': 'ⴰⵎⵚⵢⴰⴷ MoroHunt',
+      'fr': 'Chasseur MoroHunt',
+      'en': 'MoroHunt hunter',
+    },
+    'hunter_names_load_failed': {
+      'ar': 'تعذر تحميل أسماء القناصين',
+      'zgh': 'ⵓⵔ ⵉⵙⵙⵓⵎⵔ ⴰⴷ ⵉⵙⵙⴰⵍ ⵉⵙⵎⴰⵡⵏ ⵏ ⵉⵎⵚⵢⴰⴷⵏ',
+      'fr': 'Impossible de charger les noms des chasseurs',
+      'en': 'Could not load hunter names',
+    },
+    'hunt_photo_unavailable': {
+      'ar': 'لا توجد صورة لهذا السجل',
+      'zgh': 'ⵓⵍⴰⵛ ⵜⴰⵡⵍⴰⴼⵜ ⵉ ⵓⵙⵙⵓⵖⴰⵍ ⴰⴷ',
+      'fr': 'Aucune photo pour cette prise',
+      'en': 'No photo for this hunt',
     },
     'prey_type_label': {
       'ar': 'نوع الطريدة',
@@ -518,11 +569,186 @@ class AppStrings {
     'forbidden_zone_notif_body': {
       'ar': 'أنت الآن داخل "{zone}" — الصيد ممنوع في هذه المنطقة.',
       'zgh': 'ⵜⴻⵍⵍⵉⴷ ⴷⴰ ⴳ "{zone}" — ⴰⵚⵢⴰⴷ ⵢⴻⴳⴷⴻⵍ ⴳ ⵜⵎⵍⴻⵍⵜ ⴰⴷ.',
-      'fr': 'Vous êtes maintenant dans "{zone}" — la chasse est interdite dans cette zone.',
+      'fr':
+          'Vous êtes maintenant dans "{zone}" — la chasse est interdite dans cette zone.',
       'en': 'You are now inside "{zone}" — hunting is forbidden in this zone.',
     },
 
     // --- Auth screen -----------------------------------------------
+    'language_label': {
+      'ar': 'اختيار اللغة',
+      'zgh': 'ⴰⴼⵔⴰⵏ ⵏ ⵜⵓⵜⵍⴰⵢⵜ',
+      'fr': 'Choisir la langue',
+      'en': 'Choose language',
+    },
+    'auth_tagline': {
+      'ar': 'استكشف · اقنص · شارك',
+      'zgh': 'ⵙⵙⴽⵏ · ⵚⵢⴰⴷ · ⴱⴹⵓ',
+      'fr': 'Explorer · Chasser · Partager',
+      'en': 'Explore · Hunt · Share',
+    },
+    'auth_login_subtitle': {
+      'ar': 'مرحبًا بعودتك إلى MoroHunt',
+      'zgh': 'ⴰⵏⵙⵓⴼ ⴰⴷ ⵜⵓⵖⴰⵍⴷ ⵖⵔ MoroHunt',
+      'fr': 'Heureux de vous retrouver sur MoroHunt',
+      'en': 'Welcome back to MoroHunt',
+    },
+    'auth_signup_subtitle': {
+      'ar': 'انضم إلى مجتمع MoroHunt',
+      'zgh': 'ⴷⴷⵓ ⵖⵔ ⵜⵔⴰⴱⴱⵓⵜ MoroHunt',
+      'fr': 'Rejoignez la communauté MoroHunt',
+      'en': 'Join the MoroHunt community',
+    },
+    'forgot_password': {
+      'ar': 'هل نسيت كلمة المرور؟',
+      'zgh': 'ⵜⵜⵓⵖⴰⵍⴷ ⴰⵡⴰⵍ ⵓⴼⴼⵉⵔ?',
+      'fr': 'Mot de passe oublié ?',
+      'en': 'Forgot password?',
+    },
+    'password_reset_sent': {
+      'ar': 'تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني.',
+      'zgh': 'ⵉⵜⵜⵓⵙⵙⵉⴼⴹ ⵓⵙⴰⵖ ⵏ ⵓⵙⵏⴼⵍ ⵏ ⵓⵡⴰⵍ ⵓⴼⴼⵉⵔ ⵖⵔ ⵉⵎⴰⵢⵍ ⵏⵏⴽ.',
+      'fr': 'Le lien de réinitialisation a été envoyé à votre adresse e-mail.',
+      'en': 'A password reset link has been sent to your email.',
+    },
+    'email_required': {
+      'ar': 'أدخل بريدك الإلكتروني أولًا.',
+      'zgh': 'ⵙⴽⵛⵎ ⵉⵎⴰⵢⵍ ⵏⵏⴽ ⵙ ⵜⵣⵡⵉⵔⵉ.',
+      'fr': 'Saisissez d’abord votre adresse e-mail.',
+      'en': 'Enter your email address first.',
+    },
+    'invalid_credentials': {
+      'ar': 'البريد الإلكتروني أو كلمة المرور غير صحيحة.',
+      'zgh': 'ⵉⵎⴰⵢⵍ ⵏⵉⵖ ⴰⵡⴰⵍ ⵓⴼⴼⵉⵔ ⵓⵔ ⵉⵚⵃⵉⵃ.',
+      'fr': 'Adresse e-mail ou mot de passe incorrect.',
+      'en': 'Incorrect email or password.',
+    },
+    'email_already_registered': {
+      'ar': 'هذا البريد الإلكتروني مسجل بالفعل.',
+      'zgh': 'ⵉⵎⴰⵢⵍ ⴰⴷ ⵉⵜⵜⵡⴰⵙⴽⵍ ⵢⴰⴷ.',
+      'fr': 'Cette adresse e-mail est déjà inscrite.',
+      'en': 'This email is already registered.',
+    },
+    'invalid_email': {
+      'ar': 'أدخل عنوان بريد إلكتروني صالحًا.',
+      'zgh': 'ⵙⴽⵛⵎ ⴰⵏⵙⴰ ⵏ ⵉⵎⴰⵢⵍ ⵉⵚⵃⵉⵃ.',
+      'fr': 'Saisissez une adresse e-mail valide.',
+      'en': 'Enter a valid email address.',
+    },
+    'email_not_confirmed': {
+      'ar': 'يرجى تأكيد بريدك الإلكتروني قبل تسجيل الدخول.',
+      'zgh': 'ⵙⵏⵜⵎ ⵉⵎⴰⵢⵍ ⵏⵏⴽ ⴷⴰⵜ ⵏ ⵓⴽⵛⵎ.',
+      'fr': 'Veuillez confirmer votre e-mail avant de vous connecter.',
+      'en': 'Please confirm your email before logging in.',
+    },
+    'show_password': {
+      'ar': 'إظهار كلمة المرور',
+      'zgh': 'ⵙⴽⵏ ⴰⵡⴰⵍ ⵓⴼⴼⵉⵔ',
+      'fr': 'Afficher le mot de passe',
+      'en': 'Show password',
+    },
+    'hide_password': {
+      'ar': 'إخفاء كلمة المرور',
+      'zgh': 'ⴼⴼⵔ ⴰⵡⴰⵍ ⵓⴼⴼⵉⵔ',
+      'fr': 'Masquer le mot de passe',
+      'en': 'Hide password',
+    },
+    'auth_or': {
+      'ar': 'أو',
+      'zgh': 'ⵏⵉⵖ',
+      'fr': 'ou',
+      'en': 'or',
+    },
+    'birth_day': {
+      'ar': 'اليوم',
+      'zgh': 'ⴰⵙⵙ',
+      'fr': 'Jour',
+      'en': 'Day',
+    },
+    'birth_month': {
+      'ar': 'الشهر',
+      'zgh': 'ⴰⵢⵢⵓⵔ',
+      'fr': 'Mois',
+      'en': 'Month',
+    },
+    'birth_year': {
+      'ar': 'السنة',
+      'zgh': 'ⴰⵙⴳⴳⴰⵙ',
+      'fr': 'Année',
+      'en': 'Year',
+    },
+    'month_1': {
+      'ar': 'يناير',
+      'zgh': 'ⵉⵏⵏⴰⵢⵔ',
+      'fr': 'Janvier',
+      'en': 'January',
+    },
+    'month_2': {
+      'ar': 'فبراير',
+      'zgh': 'ⴼⴱⵕⴰⵢⵕ',
+      'fr': 'Février',
+      'en': 'February',
+    },
+    'month_3': {
+      'ar': 'مارس',
+      'zgh': 'ⵎⴰⵕⵚ',
+      'fr': 'Mars',
+      'en': 'March',
+    },
+    'month_4': {
+      'ar': 'أبريل',
+      'zgh': 'ⵉⴱⵔⵉⵔ',
+      'fr': 'Avril',
+      'en': 'April',
+    },
+    'month_5': {
+      'ar': 'مايو',
+      'zgh': 'ⵎⴰⵢⵢⵓ',
+      'fr': 'Mai',
+      'en': 'May',
+    },
+    'month_6': {
+      'ar': 'يونيو',
+      'zgh': 'ⵢⵓⵏⵢⵓ',
+      'fr': 'Juin',
+      'en': 'June',
+    },
+    'month_7': {
+      'ar': 'يوليو',
+      'zgh': 'ⵢⵓⵍⵢⵓⵣ',
+      'fr': 'Juillet',
+      'en': 'July',
+    },
+    'month_8': {
+      'ar': 'أغسطس',
+      'zgh': 'ⵖⵓⵛⵜ',
+      'fr': 'Août',
+      'en': 'August',
+    },
+    'month_9': {
+      'ar': 'سبتمبر',
+      'zgh': 'ⵛⵓⵜⴰⵏⴱⵉⵔ',
+      'fr': 'Septembre',
+      'en': 'September',
+    },
+    'month_10': {
+      'ar': 'أكتوبر',
+      'zgh': 'ⴽⵜⵓⴱⵔ',
+      'fr': 'Octobre',
+      'en': 'October',
+    },
+    'month_11': {
+      'ar': 'نوفمبر',
+      'zgh': 'ⵏⵓⵡⴰⵏⴱⵉⵔ',
+      'fr': 'Novembre',
+      'en': 'November',
+    },
+    'month_12': {
+      'ar': 'ديسمبر',
+      'zgh': 'ⴷⵓⵊⴰⵏⴱⵉⵔ',
+      'fr': 'Décembre',
+      'en': 'December',
+    },
     'unexpected_error': {
       'ar': 'حدث خطأ غير متوقع. حاول مرة أخرى.',
       'zgh': 'ⵢⴻⴹⵕⴰ ⵢⴰⵏ ⵓⵎⵏⵖⵉ ⵓⵔ ⵢⵜⵜⵡⴰⵔⵊⴰⵏ. ⴰⵍⵙ ⴰⵔⵎ.',
@@ -544,10 +770,14 @@ class AppStrings {
       'en': 'Please enter your full name',
     },
     'weak_password_message': {
-      'ar': 'كلمة المرور ضعيفة: يجب أن تحتوي على 8 أحرف على الأقل، حرف كبير، حرف صغير، رقم، ورمز خاص (@ # \$ ...)',
-      'zgh': 'ⴰⵡⴰⵍ ⵓⴼⴼⵉⵔ ⴷⵔⵓⵙ: ⵢⵙⵙⴻⴼⴽ ⴰⴷ ⵢⵉⵍⵉ 8 ⵏ ⵢⵉⵙⴽⴽⵉⵍⵏ, ⴰⵙⴻⴽⴽⵉⵍ ⴰⵎⴻⵇⵇⵔⴰⵏ ⴷ ⴰⵎⴻⵥⵥⵢⴰⵏ, ⴰⵎⴻⵟⵟⴰ, ⴷ ⵢⴰⵏ ⵓⵣⴰⵎⵓⵍ ⵓⵥⵍⵉⵏ (@ # \$ ...)',
-      'fr': 'Mot de passe faible : au moins 8 caractères, une majuscule, une minuscule, un chiffre et un caractère spécial (@ # \$ ...)',
-      'en': 'Weak password: must have at least 8 characters, an uppercase letter, a lowercase letter, a number, and a special character (@ # \$ ...)',
+      'ar':
+          'كلمة المرور ضعيفة: يجب أن تحتوي على 8 أحرف على الأقل، حرف كبير، حرف صغير، رقم، ورمز خاص (@ # \$ ...)',
+      'zgh':
+          'ⴰⵡⴰⵍ ⵓⴼⴼⵉⵔ ⴷⵔⵓⵙ: ⵢⵙⵙⴻⴼⴽ ⴰⴷ ⵢⵉⵍⵉ 8 ⵏ ⵢⵉⵙⴽⴽⵉⵍⵏ, ⴰⵙⴻⴽⴽⵉⵍ ⴰⵎⴻⵇⵇⵔⴰⵏ ⴷ ⴰⵎⴻⵥⵥⵢⴰⵏ, ⴰⵎⴻⵟⵟⴰ, ⴷ ⵢⴰⵏ ⵓⵣⴰⵎⵓⵍ ⵓⵥⵍⵉⵏ (@ # \$ ...)',
+      'fr':
+          'Mot de passe faible : au moins 8 caractères, une majuscule, une minuscule, un chiffre et un caractère spécial (@ # \$ ...)',
+      'en':
+          'Weak password: must have at least 8 characters, an uppercase letter, a lowercase letter, a number, and a special character (@ # \$ ...)',
     },
     'invalid_birthdate': {
       'ar': 'تاريخ الميلاد غير صالح',
@@ -558,7 +788,8 @@ class AppStrings {
     'account_created_message': {
       'ar': 'تم إنشاء الحساب. تحقق من بريدك الإلكتروني للتأكيد إذا لزم الأمر.',
       'zgh': 'ⵜⵜⵡⴰⵙⵏⵓⵍⴼⵓ ⵓⵎⵉⴹⴰⵏ. ⵥⵕ ⴰⵎⴰⵢⵍ ⵏⵏⴻⵎ ⵉ ⵓⵙⵏⵜⴻⵎ ⵎⴰ ⵢⵍⵍⴰ.',
-      'fr': 'Compte créé. Vérifiez votre e-mail pour confirmation si nécessaire.',
+      'fr':
+          'Compte créé. Vérifiez votre e-mail pour confirmation si nécessaire.',
       'en': 'Account created. Check your email to confirm if required.',
     },
     'create_account_title': {
@@ -593,9 +824,12 @@ class AppStrings {
     },
     'password_hint': {
       'ar': '8 أحرف على الأقل، حرف كبير وصغير، رقم، ورمز خاص',
-      'zgh': '8 ⵏ ⵢⵉⵙⴽⴽⵉⵍⵏ, ⴰⵙⴻⴽⴽⵉⵍ ⴰⵎⴻⵇⵇⵔⴰⵏ ⴷ ⴰⵎⴻⵥⵥⵢⴰⵏ, ⴰⵎⴻⵟⵟⴰ, ⴷ ⵓⵣⴰⵎⵓⵍ ⵓⵥⵍⵉⵏ',
-      'fr': 'Au moins 8 caractères, majuscule et minuscule, chiffre, caractère spécial',
-      'en': 'At least 8 characters, upper & lowercase, a number, a special character',
+      'zgh':
+          '8 ⵏ ⵢⵉⵙⴽⴽⵉⵍⵏ, ⴰⵙⴻⴽⴽⵉⵍ ⴰⵎⴻⵇⵇⵔⴰⵏ ⴷ ⴰⵎⴻⵥⵥⵢⴰⵏ, ⴰⵎⴻⵟⵟⴰ, ⴷ ⵓⵣⴰⵎⵓⵍ ⵓⵥⵍⵉⵏ',
+      'fr':
+          'Au moins 8 caractères, majuscule et minuscule, chiffre, caractère spécial',
+      'en':
+          'At least 8 characters, upper & lowercase, a number, a special character',
     },
     'gender_label': {
       'ar': 'الجنس',
@@ -626,6 +860,18 @@ class AppStrings {
       'zgh': 'ⴼⵔⴻⵏ ⵜⴰⵎⴷⵉⵏⵜ',
       'fr': 'Choisir la ville',
       'en': 'Choose City',
+    },
+    'city_search_hint': {
+      'ar': 'ابحث عن مدينة...',
+      'zgh': 'ⵔⵣⵓ ⵅⴼ ⵜⵎⴷⵉⵏⵜ...',
+      'fr': 'Rechercher une ville...',
+      'en': 'Search for a city...',
+    },
+    'city_no_results': {
+      'ar': 'لا توجد نتائج',
+      'zgh': 'ⵓⵍⴰⵛ ⵉⴳⵎⴰⴹⵏ',
+      'fr': 'Aucun résultat',
+      'en': 'No results found',
     },
     'birthdate_label': {
       'ar': 'تاريخ الميلاد',
@@ -674,8 +920,7 @@ class AppStrings {
       'en': 'Compliance with Moroccan Hunting Laws',
     },
     'legal_section1_body': {
-      'ar':
-          'يلتزم كل مستخدم لتطبيق MoroHunt التزامًا صارمًا وكاملاً بالقوانين '
+      'ar': 'يلتزم كل مستخدم لتطبيق MoroHunt التزامًا صارمًا وكاملاً بالقوانين '
           'والأنظمة الصادرة عن الجهات الوصية على قطاع الصيد في المملكة المغربية، '
           'وعلى رأسها وزارة الفلاحة والصيد البحري والتنمية القروية والمياه والغابات '
           'وقطاع المياه والغابات التابع لها. يشمل هذا الالتزام على وجه الخصوص:\n\n'
@@ -688,8 +933,7 @@ class AppStrings {
           'لا يقدّم التطبيق بأي شكل من الأشكال أرقامًا أو تواريخ محددة للأنصبة أو '
           'المواسم داخل هذا النص، نظرًا لتغيّرها الدوري؛ يجب دائمًا الرجوع إلى '
           'المصادر الرسمية للجهات الوصية للتأكد من الأرقام والتواريخ السارية حاليًا.',
-      'fr':
-          "Chaque utilisateur de MoroHunt s'engage à respecter strictement et "
+      'fr': "Chaque utilisateur de MoroHunt s'engage à respecter strictement et "
           "intégralement les lois et règlements émis par les autorités "
           "responsables du secteur de la chasse au Royaume du Maroc, au premier "
           "rang desquelles le Ministère de l'Agriculture, de la Pêche Maritime, "
@@ -708,8 +952,7 @@ class AppStrings {
           "leur changement périodique ; il faut toujours se référer aux sources "
           "officielles des autorités compétentes pour connaître les chiffres et "
           "dates actuellement en vigueur.",
-      'en':
-          "Every MoroHunt user strictly and fully commits to the laws and "
+      'en': "Every MoroHunt user strictly and fully commits to the laws and "
           "regulations issued by the authorities responsible for the hunting "
           "sector in the Kingdom of Morocco, foremost among them the Ministry "
           "of Agriculture, Maritime Fisheries, Rural Development, and Water "
@@ -725,8 +968,7 @@ class AppStrings {
           "anywhere in this text, since they change periodically; always refer "
           "to the official sources of the competent authorities to confirm "
           "the currently valid figures and dates.",
-      'zgh':
-          "Yal aseqdac n MoroHunt iqbel ad ismenyaf s telqayt ilugan d "
+      'zgh': "Yal aseqdac n MoroHunt iqbel ad ismenyaf s telqayt ilugan d "
           "iânagen i d-ifka uneɣlaf yettwaklen ɣef umnaḍ n uṣyad di Tgeldit "
           "n Lmerruk, xas tamezwarut Taneɣlift n Tfellaḥt, Aṣyad Agraw, "
           "Asnerni Aqṛuri d Waman d Tegmatin. Amnay-a yezmer ad d-yawi:\n\n"
@@ -741,8 +983,7 @@ class AppStrings {
       'en': 'Strictly Prohibited Content',
     },
     'legal_section2_body': {
-      'ar':
-          'يُمنع منعًا باتًا تسجيل أو رفع أي محتوى يوثّق أو يروّج لأي من الممارسات '
+      'ar': 'يُمنع منعًا باتًا تسجيل أو رفع أي محتوى يوثّق أو يروّج لأي من الممارسات '
           'التالية عبر التطبيق:\n\n'
           '  •  الصيد خارج المواسم القانونية المفتوحة.\n'
           '  •  استهداف أو اصطياد أنواع محمية أو مهددة بالانقراض.\n'
@@ -751,8 +992,7 @@ class AppStrings {
           'أي محاولة للتحايل على هذه القواعد، سواء عبر التلاعب بالإحداثيات المسجَّلة '
           'أو إخفاء طبيعة الطريدة أو أي وسيلة أخرى، تُعتبر مخالفة صريحة لشروط '
           'استخدام هذا التطبيق.',
-      'fr':
-          "Il est strictement interdit d'enregistrer ou de télécharger tout "
+      'fr': "Il est strictement interdit d'enregistrer ou de télécharger tout "
           "contenu documentant ou promouvant l'une des pratiques suivantes via "
           "l'application :\n\n"
           "  •  La chasse en dehors des saisons légales ouvertes.\n"
@@ -765,8 +1005,7 @@ class AppStrings {
           "les coordonnées enregistrées, en dissimulant la nature du gibier, ou "
           "par tout autre moyen, est considérée comme une violation explicite "
           "des conditions d'utilisation de cette application.",
-      'en':
-          "It is strictly forbidden to log or upload any content that "
+      'en': "It is strictly forbidden to log or upload any content that "
           "documents or promotes any of the following practices via the "
           "app:\n\n"
           "  •  Hunting outside the legal open seasons.\n"
@@ -778,8 +1017,7 @@ class AppStrings {
           "logged coordinates, concealing the true species, or any other "
           "means — is considered an explicit violation of this app's terms "
           "of use.",
-      'zgh':
-          "Yegdel s wawal ad tsekles neɣ ad tsersed kra n ugennu i "
+      'zgh': "Yegdel s wawal ad tsekles neɣ ad tsersed kra n ugennu i "
           "issalayen neɣ issikkaren yiwet seg tikliwin-a s useqdec n "
           "usnefel:\n\n"
           "  •  Aṣyad ur nelli deg tmiwin n usyad iṣeḥḥan.\n"
@@ -790,19 +1028,18 @@ class AppStrings {
     'legal_section3_title': {
       'ar': 'حق الإدارة في حذف المحتوى وتعليق الحسابات',
       'zgh': 'Azref n unedbal deg ukkes n ugennu d usewḥel n imiḍanen',
-      'fr': "Droit de l'administration de supprimer du contenu et suspendre des comptes",
+      'fr':
+          "Droit de l'administration de supprimer du contenu et suspendre des comptes",
       'en': "Administration's Right to Remove Content and Suspend Accounts",
     },
     'legal_section3_body': {
-      'ar':
-          'تحتفظ إدارة التطبيق بالحق المطلق، دون الحاجة لإشعار مسبق، في:\n\n'
+      'ar': 'تحتفظ إدارة التطبيق بالحق المطلق، دون الحاجة لإشعار مسبق، في:\n\n'
           '  •  حذف أي سجل صيد يُشتبه في مخالفته للقوانين المذكورة أعلاه.\n'
           '  •  إعادة ضبط أي إحصائيات أو نقاط تبيّن أنها نتيجة تلاعب أو غش.\n'
           '  •  تعليق أو حذف أي حساب مستخدم يثبت تكرار مخالفته لقواعد الاستخدام.\n\n'
           'تُتخذ هذه الإجراءات وفق التقدير الكامل للإدارة، وهي غير قابلة للطعن '
           'داخل التطبيق.',
-      'fr':
-          "L'administration de l'application se réserve le droit absolu, sans "
+      'fr': "L'administration de l'application se réserve le droit absolu, sans "
           "préavis, de :\n\n"
           "  •  Supprimer tout journal de chasse suspecté de violer les lois "
           "mentionnées ci-dessus.\n"
@@ -813,8 +1050,7 @@ class AppStrings {
           "d'utilisation.\n\n"
           "Ces mesures sont prises à l'entière discrétion de l'administration "
           "et ne sont pas contestables au sein de l'application.",
-      'en':
-          "The app administration reserves the absolute right, without prior "
+      'en': "The app administration reserves the absolute right, without prior "
           "notice, to:\n\n"
           "  •  Delete any catch log suspected of violating the "
           "above-mentioned laws.\n"
@@ -824,8 +1060,7 @@ class AppStrings {
           "violate the usage rules.\n\n"
           "These actions are taken at the administration's sole discretion "
           "and are not contestable within the app.",
-      'zgh':
-          "Anedbal n usnefel yeṭṭef azref ummid, war ula d alɣu, ad:\n\n"
+      'zgh': "Anedbal n usnefel yeṭṭef azref ummid, war ula d alɣu, ad:\n\n"
           "  •  Ikkes yal asekles n uṣyad ittwaḍennen deg ubḍa n ilugan i "
           "d-yeqqimen sennig.\n"
           "  •  Yales asezmel n tmiḍanin neɣ tenqiḍin i d-ifɣen si tqerqact.\n"
@@ -839,16 +1074,14 @@ class AppStrings {
       'en': 'Disclaimer',
     },
     'legal_section4_body': {
-      'ar':
-          'تطبيق MoroHunt هو أداة توثيق وتنظيم رقمية بحتة (خريطة، تتبع جماعي، '
+      'ar': 'تطبيق MoroHunt هو أداة توثيق وتنظيم رقمية بحتة (خريطة، تتبع جماعي، '
           'سجل صيد)، وليس جهة ترخيص أو إشراف قانوني على ممارسة الصيد. '
           'المستخدم وحده يتحمّل المسؤولية الشخصية والجنائية والقانونية الكاملة '
           'عن جميع أنشطته الميدانية المتعلقة بالصيد، بما في ذلك على سبيل المثال '
           'لا الحصر: مدى امتلاكه لرخصة سارية، احترامه للمواسم والأنصبة القانونية، '
           'واستعماله لمعدات وأسلحة مرخّصة. لا تتحمّل إدارة التطبيق أي مسؤولية '
           'عن أي مخالفة يرتكبها أي مستخدم خارج إطار التطبيق.',
-      'fr':
-          "L'application MoroHunt est un outil purement numérique de "
+      'fr': "L'application MoroHunt est un outil purement numérique de "
           "documentation et d'organisation (carte, suivi de groupe, journal "
           "de chasse), et non un organisme de délivrance de permis ou de "
           "supervision légale de la pratique de la chasse. L'utilisateur "
@@ -859,8 +1092,7 @@ class AppStrings {
           "d'équipements et d'armes autorisés. L'administration de "
           "l'application n'assume aucune responsabilité pour toute infraction "
           "commise par un utilisateur en dehors du cadre de l'application.",
-      'en':
-          "MoroHunt is a purely digital documentation and organization tool "
+      'en': "MoroHunt is a purely digital documentation and organization tool "
           "(map, group tracking, catch log), not a licensing body or legal "
           "supervisory authority over hunting practice. The user alone bears "
           "full personal, criminal, and legal responsibility for all their "
@@ -869,8 +1101,7 @@ class AppStrings {
           "licensed equipment and weapons. The app administration bears no "
           "responsibility for any violation committed by a user outside the "
           "scope of the app.",
-      'zgh':
-          "Usnefel MoroHunt d afecku uzɣin kan (takarḍa, aḍfaṛ n twacult, "
+      'zgh': "Usnefel MoroHunt d afecku uzɣin kan (takarḍa, aḍfaṛ n twacult, "
           "asekles n uṣyad), mačči d amsizwer n tsaramt neɣ n uɛessi "
           "azrfan ɣef useqdec n uṣyad. Aseqdac kan i yeṭṭfen tamawalt "
           "tummidt ɣef tikliwin-is n uṣyad, deg-sent: asmizwer n tsaramt "
@@ -933,10 +1164,14 @@ class AppStrings {
       'en': 'Delete Record',
     },
     'delete_record_body_multi': {
-      'ar': 'سيتم حذف جميع الصور ({n}) المرتبطة بهذا الموقع نهائيًا. لا يمكن حذف صورة واحدة فقط.',
-      'zgh': 'ⴰⴷ ⵜⵜⵡⴰⴽⴽⵙⴻⵏⵜ ⵎⴻⵕⵕⴰ ⵜⵡⵍⴰⴼⵉⵏ ({n}) ⵉⵜⵜⵡⴰⵇⵇⵏⴻⵏ ⵖⴻⵔ ⵜⴻⵥⵖⵜ ⴰⴷ ⵙ ⵡⴰⵡⴰⵍ. ⵓⵔ ⵢⴻⵥⵎⵉⵔ ⴰⴷ ⵜⵜⵡⴰⴽⴽⵙ ⵢⴰⵜ ⵜⵡⵍⴰⴼⵜ ⵜⵉⴽⴽⴻⵍⵜ.',
-      'fr': 'Toutes les photos ({n}) associées à cet emplacement seront définitivement supprimées. Impossible de supprimer une seule photo.',
-      'en': 'All photos ({n}) linked to this location will be permanently deleted. A single photo cannot be deleted alone.',
+      'ar':
+          'سيتم حذف جميع الصور ({n}) المرتبطة بهذا الموقع نهائيًا. لا يمكن حذف صورة واحدة فقط.',
+      'zgh':
+          'ⴰⴷ ⵜⵜⵡⴰⴽⴽⵙⴻⵏⵜ ⵎⴻⵕⵕⴰ ⵜⵡⵍⴰⴼⵉⵏ ({n}) ⵉⵜⵜⵡⴰⵇⵇⵏⴻⵏ ⵖⴻⵔ ⵜⴻⵥⵖⵜ ⴰⴷ ⵙ ⵡⴰⵡⴰⵍ. ⵓⵔ ⵢⴻⵥⵎⵉⵔ ⴰⴷ ⵜⵜⵡⴰⴽⴽⵙ ⵢⴰⵜ ⵜⵡⵍⴰⴼⵜ ⵜⵉⴽⴽⴻⵍⵜ.',
+      'fr':
+          'Toutes les photos ({n}) associées à cet emplacement seront définitivement supprimées. Impossible de supprimer une seule photo.',
+      'en':
+          'All photos ({n}) linked to this location will be permanently deleted. A single photo cannot be deleted alone.',
     },
     'delete_record_body_single': {
       'ar': 'سيتم حذف هذا السجل نهائيًا من الخريطة.',
@@ -1045,10 +1280,14 @@ class AppStrings {
       'en': 'Notification Center',
     },
     'no_catches_yet': {
-      'ar': 'لم تقم بتسجيل أي صيد بعد. اضغط مطولاً على الخريطة لتسجيل صيدك الأول.',
-      'zgh': 'ⵓⵔ ⵜⵙⵙⵉⴼⴹⴻⴹ ⵡⴰⵍⵓ ⵏ ⵓⵚⵢⴰⴷ ⴷⵖⵉ. ⵙⵉⵜⵢ ⴰⵟⵟⴰⵙ ⵅⴻⴼ ⵜⴽⴰⵕⴹⴰ ⵉ ⵓⵙⵙⵉⴼⴻⴹ ⵏ ⵓⵚⵢⴰⴷ ⵏⵏⴻⴽ ⴰⵎⴻⵣⵡⴰⵔⵓ.',
-      'fr': "Vous n'avez pas encore enregistré de prise. Appuyez longuement sur la carte pour enregistrer votre première prise.",
-      'en': "You haven't logged any catch yet. Long-press the map to log your first catch.",
+      'ar':
+          'لم تقم بتسجيل أي صيد بعد. اضغط مطولاً على الخريطة لتسجيل صيدك الأول.',
+      'zgh':
+          'ⵓⵔ ⵜⵙⵙⵉⴼⴹⴻⴹ ⵡⴰⵍⵓ ⵏ ⵓⵚⵢⴰⴷ ⴷⵖⵉ. ⵙⵉⵜⵢ ⴰⵟⵟⴰⵙ ⵅⴻⴼ ⵜⴽⴰⵕⴹⴰ ⵉ ⵓⵙⵙⵉⴼⴻⴹ ⵏ ⵓⵚⵢⴰⴷ ⵏⵏⴻⴽ ⴰⵎⴻⵣⵡⴰⵔⵓ.',
+      'fr':
+          "Vous n'avez pas encore enregistré de prise. Appuyez longuement sur la carte pour enregistrer votre première prise.",
+      'en':
+          "You haven't logged any catch yet. Long-press the map to log your first catch.",
     },
     'edit_personal_details_title': {
       'ar': 'تعديل البيانات الشخصية',

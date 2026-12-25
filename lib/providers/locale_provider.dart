@@ -48,13 +48,8 @@ enum AppLanguage {
   final String nativeName;
   final String flagGlyph;
 
-  /// Informational only — NOT used to drive the app's actual layout
-  /// direction anymore. The app's overall structure is locked to RTL
-  /// regardless of language (see the `Directionality` wrapper in
-  /// main.dart's `MoroHuntApp.build`), so nav bars/icon rows never
-  /// mirror when switching languages. This field is kept for any
-  /// future per-string direction needs (e.g. an isolated LTR text run
-  /// inside an RTL screen).
+  /// The app shell remains RTL, while the authentication flow uses this
+  /// direction so its form and controls follow the selected language.
   final TextDirection textDirection;
 
   static AppLanguage fromLanguageCode(String? code) {

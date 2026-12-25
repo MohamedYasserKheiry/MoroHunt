@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/moroccan_cities.dart';
+import '../l10n/app_strings.dart';
+import '../providers/locale_provider.dart';
 
 /// Searchable Moroccan-cities picker, shown as a bottom sheet. Shared
 /// between the sign-up flow and profile editing so both look and
 /// behave identically. Returns the picked city string via
 /// `Navigator.pop(context, city)`, or null if dismissed.
 Future<String?> showCityPickerSheet(BuildContext context) {
+  final textDirection = Directionality.of(context);
   return showModalBottomSheet<String>(
     context: context,
     isScrollControlled: true,
@@ -14,22 +18,27 @@ Future<String?> showCityPickerSheet(BuildContext context) {
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
     ),
-    builder: (context) => const _CityPickerSheet(),
+    builder: (context) => Directionality(
+      textDirection: textDirection,
+      child: const _CityPickerSheet(),
+    ),
   );
 }
 
-class _CityPickerSheet extends StatefulWidget {
+class _CityPickerSheet extends ConsumerStatefulWidget {
   const _CityPickerSheet();
 
   @override
-  State<_CityPickerSheet> createState() => _CityPickerSheetState();
+  ConsumerState<_CityPickerSheet> createState() => _CityPickerSheetState();
 }
 
-class _CityPickerSheetState extends State<_CityPickerSheet> {
+class _CityPickerSheetState extends ConsumerState<_CityPickerSheet> {
   String _query = '';
 
   @override
   Widget build(BuildContext context) {
+    final language = ref.watch(localeProvider);
+    String tr(String key) => AppStrings.translate(key, language);
     final filtered = moroccanCities.where((c) => c.contains(_query)).toList();
 
     return Padding(
@@ -44,40 +53,45 @@ class _CityPickerSheetState extends State<_CityPickerSheet> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text(
-              'اختر المدينة',
+            Text(
+              tr('choose_city'),
               textAlign: TextAlign.center,
-              style: TextStyle(
+              style: const TextStyle(
                   color: Colors.white,
                   fontSize: 16,
                   fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 12),
             TextField(
-              textAlign: TextAlign.right,
+              textAlign: TextAlign.start,
               onChanged: (v) => setState(() => _query = v.trim()),
               decoration: InputDecoration(
-                hintText: 'ابحث عن مدينة...',
+                hintText: tr('city_search_hint'),
                 prefixIcon: const Icon(Icons.search),
                 filled: true,
-                fillColor: Colors.white.withValues(alpha: 0.06),
+                fillColor: const Color(0xFF16221B),
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(14),
-                  borderSide: BorderSide.none,
+                  borderRadius: BorderRadius.circular(18),
+                  borderSide: BorderSide(
+                    color: Colors.white.withValues(alpha: .1),
+                  ),
                 ),
               ),
             ),
             const SizedBox(height: 12),
             Expanded(
               child: filtered.isEmpty
-                  ? const Center(
-                      child: Text('لا توجد نتائج',
-                          style: TextStyle(color: Colors.white54)))
+                  ? Center(
+                      child: Text(
+                        tr('city_no_results'),
+                        style: const TextStyle(color: Colors.white54),
+                      ),
+                    )
                   : ListView.builder(
                       itemCount: filtered.length,
                       itemBuilder: (context, index) => ListTile(
                         title: Text(filtered[index],
-                            textAlign: TextAlign.right,
+                            textAlign: TextAlign.start,
                             style: const TextStyle(color: Colors.white)),
                         onTap: () => Navigator.pop(context, filtered[index]),
                       ),

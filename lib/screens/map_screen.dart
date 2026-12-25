@@ -4,7 +4,6 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
-import 'package:flutter_map_marker_cluster/flutter_map_marker_cluster.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart' as geo;
 import 'package:http/http.dart' as http;
@@ -24,6 +23,7 @@ import '../services/zone_check_service.dart';
 import '../utils/catch_grouping.dart';
 import '../widgets/map_controls.dart';
 import '../widgets/map_layers_panel.dart';
+import '../widgets/hunt_location_sheet.dart';
 import '../widgets/photo_swipe_viewer.dart';
 
 /// Tab 1 — "خريطة القنص": the main hunting map.
@@ -42,8 +42,7 @@ class MapScreen extends ConsumerStatefulWidget {
 class _MapScreenState extends ConsumerState<MapScreen> {
   static const LatLng _moroccoCenter = LatLng(31.7917, -7.0926);
 
-  String _tr(String key) =>
-      AppStrings.translate(key, ref.read(localeProvider));
+  String _tr(String key) => AppStrings.translate(key, ref.read(localeProvider));
 
   // OpenStreetMap standard map.
   // No API key is required.
@@ -107,8 +106,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
 
   Future<void> _loadCommunityCatches() async {
     try {
-      final catches =
-          await SupabaseService.instance.fetchCommunityCatches();
+      final catches = await SupabaseService.instance.fetchCommunityCatches();
 
       if (mounted) {
         setState(() {
@@ -337,8 +335,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   }
 
   void _togglePhotosLayer() {
-    final layersController =
-        ref.read(mapLayersProvider.notifier);
+    final layersController = ref.read(mapLayersProvider.notifier);
 
     setState(() {
       if (_showPhotosLayer) {
@@ -358,10 +355,13 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   // PHOTO GROUPING + VIEWER
   // ---------------------------------------------------------------------
 
-  void _openPhotoGroupPopup(List<HuntCatch> group) {
-    showPhotoSwipeViewer(
+  void _openHuntLocation(List<HuntCatch> group) {
+    final hunterIds = group.map((hunt) => hunt.userId).toSet();
+    showHuntLocationSheet(
       context,
-      group,
+      catches: group,
+      hunterNames: SupabaseService.instance.fetchHunterNames(hunterIds),
+      onPhotoTap: (hunt) => showPhotoSwipeViewer(context, [hunt]),
     );
   }
 
@@ -458,20 +458,16 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   Widget build(BuildContext context) {
     final mapLayers = ref.watch(mapLayersProvider);
 
-    final reservesAsync =
-        ref.watch(reserveGeoFeaturesProvider);
+    final reservesAsync = ref.watch(reserveGeoFeaturesProvider);
 
-    final amodiationsAsync =
-        ref.watch(amodiationGeoFeaturesProvider);
+    final amodiationsAsync = ref.watch(amodiationGeoFeaturesProvider);
 
-    final List<ReserveFeature> reserveFeatures =
-        reservesAsync.maybeWhen(
+    final List<ReserveFeature> reserveFeatures = reservesAsync.maybeWhen(
       data: (f) => f,
       orElse: () => const <ReserveFeature>[],
     );
 
-    final List<ReserveFeature> amodiationFeatures =
-        amodiationsAsync.maybeWhen(
+    final List<ReserveFeature> amodiationFeatures = amodiationsAsync.maybeWhen(
       data: (f) => f,
       orElse: () => const <ReserveFeature>[],
     );
@@ -496,11 +492,9 @@ class _MapScreenState extends ConsumerState<MapScreen> {
       },
     );
 
-    final borderStrokeWidth =
-        _reserveBorderStrokeWidthForZoom(_currentZoom);
+    final borderStrokeWidth = _reserveBorderStrokeWidthForZoom(_currentZoom);
 
-    final groupedList =
-        groupCatchesByLocation(_communityCatches);
+    final groupedList = groupCatchesByLocation(_communityCatches);
 
     final locationGroups = <String, List<HuntCatch>>{
       for (final g in groupedList)
@@ -510,26 +504,20 @@ class _MapScreenState extends ConsumerState<MapScreen> {
         ): g,
     };
 
-    final photoMarkers = locationGroups.values.map((group) {
-      final cover = group.first;
-
-      final capped =
-          group.length > 5 ? group.sublist(0, 5) : group;
-
+    final huntMarkers = locationGroups.values.map((group) {
+      final locationCatch = group.first;
       return Marker(
-        point: LatLng(
-          cover.lat,
-          cover.lng,
-        ),
-        width: 64,
-        height: 62,
-        alignment: Alignment.bottomCenter,
+        point: LatLng(locationCatch.lat, locationCatch.lng),
+        width: 58,
+        height: 58,
         child: GestureDetector(
-          onTap: () => _openPhotoGroupPopup(capped),
-          child: _ApplePhotoMarker(
-            imageUrl: cover.imageUrl,
-            preyType: cover.preyType,
-            count: group.length > 1 ? group.length : null,
+          onTap: () => _openHuntLocation(group),
+          child: _HuntMapMarker(
+            preyType: locationCatch.preyType,
+            hasMultipleHunts: group.length > 1,
+            semanticsLabel:
+                '${locationCatch.preyType.label(ref.read(localeProvider))}'
+                '${group.length > 1 ? ' · ${group.length}' : ''}',
           ),
         ),
       );
@@ -549,8 +537,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
               interactionOptions: const InteractionOptions(
                 flags: InteractiveFlag.all,
               ),
-              onLongPress: (tapPosition, point) =>
-                  _handleMapLongPress(point),
+              onLongPress: (tapPosition, point) => _handleMapLongPress(point),
               onPositionChanged: (camera, hasGesture) {
                 setState(() {
                   _mapCenter = camera.center;
@@ -564,8 +551,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                     ? _satelliteTileUrl
                     : _standardTileUrl,
                 userAgentPackageName: 'com.example.morohunt',
-                tileProvider:
-                    OfflineTileService.tileProvider,
+                tileProvider: OfflineTileService.tileProvider,
               ),
 
               // OpenStreetMap attribution.
@@ -579,8 +565,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                 ),
 
               // مكري
-              if (mapLayers.isAmodieVisible &&
-                  amodiationFeatures.isNotEmpty)
+              if (mapLayers.isAmodieVisible && amodiationFeatures.isNotEmpty)
                 PolygonLayer(
                   polygons: [
                     for (final feature in amodiationFeatures)
@@ -588,21 +573,16 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                         Polygon(
                           points: part.outer,
                           holePointsList:
-                              part.holes.isEmpty
-                                  ? null
-                                  : part.holes,
-                          color:
-                              Colors.blue.withValues(alpha: 0.22),
+                              part.holes.isEmpty ? null : part.holes,
+                          color: Colors.blue.withValues(alpha: 0.22),
                           borderColor: Colors.blue,
-                          borderStrokeWidth:
-                              borderStrokeWidth,
+                          borderStrokeWidth: borderStrokeWidth,
                         ),
                   ],
                 ),
 
               // محميات
-              if (mapLayers.isReserveVisible &&
-                  reserveFeatures.isNotEmpty)
+              if (mapLayers.isReserveVisible && reserveFeatures.isNotEmpty)
                 PolygonLayer(
                   polygons: [
                     for (final feature in reserveFeatures)
@@ -610,63 +590,17 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                         Polygon(
                           points: part.outer,
                           holePointsList:
-                              part.holes.isEmpty
-                                  ? null
-                                  : part.holes,
-                          color:
-                              Colors.red.withValues(alpha: 0.22),
+                              part.holes.isEmpty ? null : part.holes,
+                          color: Colors.red.withValues(alpha: 0.22),
                           borderColor: Colors.red,
-                          borderStrokeWidth:
-                              borderStrokeWidth,
+                          borderStrokeWidth: borderStrokeWidth,
                         ),
                   ],
                 ),
 
               if (_showPhotosLayer)
-                MarkerClusterLayerWidget(
-                  options: MarkerClusterLayerOptions(
-                    maxClusterRadius: 60,
-                    size: const Size(64, 62),
-                    zoomToBoundsOnClick: true,
-                    markers: photoMarkers,
-                    builder: (context, markers) {
-                      final totalPhotos =
-                          markers.fold<int>(
-                        0,
-                        (sum, m) {
-                          final key = locationKeyFor(
-                            m.point.latitude,
-                            m.point.longitude,
-                          );
-
-                          return sum +
-                              (locationGroups[key]?.length ?? 1);
-                        },
-                      );
-
-                      final firstKey = locationKeyFor(
-                        markers.first.point.latitude,
-                        markers.first.point.longitude,
-                      );
-
-                      final previewUrl =
-                          locationGroups[firstKey]
-                              ?.first
-                              .imageUrl;
-
-                      final previewPreyType =
-                          locationGroups[firstKey]
-                              ?.first
-                              .preyType;
-
-                      return _ApplePhotoMarker(
-                        imageUrl: previewUrl,
-                        preyType: previewPreyType,
-                        count: totalPhotos,
-                        showGhosts: true,
-                      );
-                    },
-                  ),
+                MarkerLayer(
+                  markers: huntMarkers,
                 ),
 
               // Live GPS blue dot.
@@ -738,8 +672,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                               Icons.search,
                               color: Colors.white70,
                             ),
-                            onPressed: () =>
-                                _handleSearch(
+                            onPressed: () => _handleSearch(
                               _searchController.text,
                             ),
                           ),
@@ -749,8 +682,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                     ),
                     filled: true,
                     fillColor: Colors.transparent,
-                    contentPadding:
-                        const EdgeInsets.symmetric(
+                    contentPadding: const EdgeInsets.symmetric(
                       vertical: 14,
                       horizontal: 12,
                     ),
@@ -782,8 +714,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                   const SizedBox(height: 10),
                   LayerControlButton(
                     icon: Icons.photo_library_outlined,
-                    tooltip:
-                        _tr('photos_layer_tooltip'),
+                    tooltip: _tr('photos_layer_tooltip'),
                     active: _showPhotosLayer,
                     onTap: _togglePhotosLayer,
                   ),
@@ -855,10 +786,8 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                     vertical: 6,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF1C1F1A)
-                        .withValues(alpha: 0.9),
-                    borderRadius:
-                        BorderRadius.circular(20),
+                    color: const Color(0xFF1C1F1A).withValues(alpha: 0.9),
+                    borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
                     'LAT: ${_mapCenter.latitude.toStringAsFixed(5)}   '
@@ -866,9 +795,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                     style: const TextStyle(
                       color: Colors.white70,
                       fontSize: 12,
-                      fontFeatures: [
-                        FontFeature.tabularFigures()
-                      ],
+                      fontFeatures: [FontFeature.tabularFigures()],
                     ),
                   ),
                 ),
@@ -886,8 +813,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
                     color: const Color(0xFF1C1F1A),
-                    borderRadius:
-                        BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(12),
                   ),
                   child: const SizedBox(
                     width: 18,
@@ -905,7 +831,6 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   }
 }
 
-/// Apple Photos-map-style marker.
 IconData _speciesIcon(PreyType? type) {
   switch (type) {
     case PreyType.perdrix:
@@ -923,205 +848,76 @@ IconData _speciesIcon(PreyType? type) {
   }
 }
 
-class _ApplePhotoMarker extends StatelessWidget {
-  final String? imageUrl;
+class _HuntMapMarker extends StatelessWidget {
   final PreyType? preyType;
-  final int? count;
-  final bool showGhosts;
+  final bool hasMultipleHunts;
+  final String semanticsLabel;
 
-  const _ApplePhotoMarker({
-    this.imageUrl,
-    this.preyType,
-    this.count,
-    this.showGhosts = false,
+  const _HuntMapMarker({
+    required this.preyType,
+    required this.hasMultipleHunts,
+    required this.semanticsLabel,
   });
 
-  Widget _ghost(double angle) {
-    return Transform.rotate(
-      angle: angle,
-      child: Container(
-        width: 46,
-        height: 46,
-        decoration: BoxDecoration(
-          borderRadius:
-              BorderRadius.circular(11),
-          color: Colors.white24,
-          border: Border.all(
-            color: Colors.white54,
-            width: 1.4,
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _mainTile() {
-    return Container(
-      width: 54,
-      height: 54,
-      decoration: BoxDecoration(
-        borderRadius:
-            BorderRadius.circular(12),
-        border: Border.all(
-          color: Colors.white,
-          width: 2.5,
-        ),
-        boxShadow: const [
-          BoxShadow(
-            color: Colors.black45,
-            blurRadius: 6,
-            offset: Offset(0, 2),
-          ),
-        ],
-      ),
-      child: ClipRRect(
-        borderRadius:
-            BorderRadius.circular(9.5),
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            (imageUrl == null ||
-                    imageUrl!.isEmpty)
-                ? Container(
-                    color: Colors.brown.shade300,
-                    alignment: Alignment.center,
-                    child: Icon(
-                      _speciesIcon(preyType),
-                      color: Colors.white,
-                      size: 24,
-                    ),
-                  )
-                : Image.network(
-                    imageUrl!,
-                    fit: BoxFit.cover,
-                    errorBuilder:
-                        (context, error, stack) =>
-                            Container(
-                      color:
-                          Colors.brown.shade300,
-                      child: const Icon(
-                        Icons.image_not_supported,
-                        color: Colors.white70,
-                        size: 18,
-                      ),
-                    ),
-                  ),
-            if (count != null && count! > 1)
-              Positioned(
-                left: 0,
-                right: 0,
-                bottom: 0,
-                child: Container(
-                  height: 18,
-                  decoration:
-                      const BoxDecoration(
-                    gradient: LinearGradient(
-                      begin:
-                          Alignment.topCenter,
-                      end:
-                          Alignment.bottomCenter,
-                      colors: [
-                        Colors.transparent,
-                        Colors.black87,
-                      ],
-                    ),
-                  ),
-                  alignment: Alignment.center,
-                  child: Text(
-                    '$count',
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 11,
-                      fontWeight:
-                          FontWeight.bold,
-                    ),
-                  ),
-                ),
-              ),
-          ],
-        ),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: 64,
-      height: 62,
+    return Semantics(
+      button: true,
+      label: semanticsLabel,
       child: Stack(
+        alignment: Alignment.center,
         clipBehavior: Clip.none,
         children: [
-          if (showGhosts)
-            Positioned(
-              top: -4,
-              left: 23,
-              child: _ghost(0.18),
+          Container(
+            width: 54,
+            height: 54,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: const Color(0xE9091B12),
+              border: Border.all(
+                color: const Color(0xFF52F47B),
+                width: 2,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: const Color(0xFF1DE45A).withValues(alpha: .42),
+                  blurRadius: 14,
+                  spreadRadius: 1,
+                ),
+                const BoxShadow(
+                  color: Colors.black54,
+                  blurRadius: 8,
+                  offset: Offset(0, 3),
+                ),
+              ],
             ),
-          if (showGhosts)
-            Positioned(
-              top: -2,
-              left: 7,
-              child: _ghost(-0.14),
+            child: Center(
+              child: Icon(
+                _speciesIcon(preyType),
+                color: const Color(0xFF75FF91),
+                size: 26,
+              ),
             ),
-          Positioned(
-            top: 0,
-            left: 5,
-            child: _mainTile(),
           ),
-          const Positioned(
-            top: 52,
-            left: 25,
-            child: _PointerAnchor(),
-          ),
+          if (hasMultipleHunts)
+            const Positioned(
+              top: 1,
+              right: 1,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: Color(0xFF54F47A),
+                  shape: BoxShape.circle,
+                  border: Border.fromBorderSide(
+                    BorderSide(color: Color(0xFF07120B), width: 2),
+                  ),
+                ),
+                child: SizedBox(width: 11, height: 11),
+              ),
+            ),
         ],
       ),
     );
   }
-}
-
-class _PointerAnchor extends StatelessWidget {
-  const _PointerAnchor();
-
-  @override
-  Widget build(BuildContext context) {
-    return CustomPaint(
-      size: const Size(14, 8),
-      painter: _PointerPainter(),
-    );
-  }
-}
-
-class _PointerPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final path = Path()
-      ..moveTo(0, 0)
-      ..lineTo(size.width, 0)
-      ..lineTo(
-        size.width / 2,
-        size.height,
-      )
-      ..close();
-
-    canvas.drawShadow(
-      path,
-      Colors.black45,
-      2,
-      false,
-    );
-
-    canvas.drawPath(
-      path,
-      Paint()..color = Colors.white,
-    );
-  }
-
-  @override
-  bool shouldRepaint(
-    covariant CustomPainter oldDelegate,
-  ) =>
-      false;
 }
 
 class _CatchUploadResult {
@@ -1134,8 +930,7 @@ class _CatchUploadResult {
   });
 }
 
-class _CatchUploadSheet
-    extends ConsumerStatefulWidget {
+class _CatchUploadSheet extends ConsumerStatefulWidget {
   final ImagePicker imagePicker;
 
   const _CatchUploadSheet({
@@ -1143,18 +938,15 @@ class _CatchUploadSheet
   });
 
   @override
-  ConsumerState<_CatchUploadSheet> createState() =>
-      _CatchUploadSheetState();
+  ConsumerState<_CatchUploadSheet> createState() => _CatchUploadSheetState();
 }
 
-class _CatchUploadSheetState
-    extends ConsumerState<_CatchUploadSheet> {
+class _CatchUploadSheetState extends ConsumerState<_CatchUploadSheet> {
   List<XFile> _selectedImages = [];
   PreyType _preyType = PreyType.perdrix;
 
   Future<void> _pickImages() async {
-    final picked =
-        await widget.imagePicker.pickMultiImage(
+    final picked = await widget.imagePicker.pickMultiImage(
       limit: 5,
       maxWidth: 1600,
       imageQuality: 85,
@@ -1163,20 +955,15 @@ class _CatchUploadSheetState
     if (picked.isEmpty) return;
 
     setState(() {
-      _selectedImages =
-          picked.length > 5
-              ? picked.sublist(0, 5)
-              : picked;
+      _selectedImages = picked.length > 5 ? picked.sublist(0, 5) : picked;
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    final language =
-        ref.watch(localeProvider);
+    final language = ref.watch(localeProvider);
 
-    String tr(String key) =>
-        AppStrings.translate(
+    String tr(String key) => AppStrings.translate(
           key,
           language,
         );
@@ -1186,17 +973,11 @@ class _CatchUploadSheetState
         left: 20,
         right: 20,
         top: 20,
-        bottom:
-            MediaQuery.of(context)
-                    .viewInsets
-                    .bottom +
-                20,
+        bottom: MediaQuery.of(context).viewInsets.bottom + 20,
       ),
       child: Column(
-        mainAxisSize:
-            MainAxisSize.min,
-        crossAxisAlignment:
-            CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
             tr('log_hunt_title'),
@@ -1204,27 +985,22 @@ class _CatchUploadSheetState
             style: const TextStyle(
               color: Colors.white,
               fontSize: 18,
-              fontWeight:
-                  FontWeight.bold,
+              fontWeight: FontWeight.bold,
             ),
           ),
           const SizedBox(height: 16),
           DropdownButtonFormField<PreyType>(
             initialValue: _preyType,
-            dropdownColor:
-                const Color(0xFF1C1F1A),
+            dropdownColor: const Color(0xFF1C1F1A),
             style: const TextStyle(
               color: Colors.white,
             ),
             decoration: InputDecoration(
-              labelText:
-                  tr('prey_type_label'),
-              labelStyle:
-                  const TextStyle(
+              labelText: tr('prey_type_label'),
+              labelStyle: const TextStyle(
                 color: Colors.white70,
               ),
-              border:
-                  const OutlineInputBorder(),
+              border: const OutlineInputBorder(),
             ),
             items: PreyType.values
                 .map(
@@ -1268,29 +1044,17 @@ class _CatchUploadSheetState
             SizedBox(
               height: 70,
               child: ListView.separated(
-                scrollDirection:
-                    Axis.horizontal,
-                itemCount:
-                    _selectedImages.length,
-                separatorBuilder:
-                    (_, __) =>
-                        const SizedBox(
+                scrollDirection: Axis.horizontal,
+                itemCount: _selectedImages.length,
+                separatorBuilder: (_, __) => const SizedBox(
                   width: 8,
                 ),
-                itemBuilder:
-                    (context, index) =>
-                        ClipRRect(
-                  borderRadius:
-                      BorderRadius.circular(
+                itemBuilder: (context, index) => ClipRRect(
+                  borderRadius: BorderRadius.circular(
                     10,
                   ),
-                  child:
-                      FutureBuilder<
-                          Uint8List>(
-                    future:
-                        _selectedImages[
-                                index]
-                            .readAsBytes(),
+                  child: FutureBuilder<Uint8List>(
+                    future: _selectedImages[index].readAsBytes(),
                     builder: (
                       context,
                       snapshot,
@@ -1299,16 +1063,12 @@ class _CatchUploadSheetState
                         return Container(
                           width: 70,
                           height: 70,
-                          color:
-                              Colors.white10,
-                          child:
-                              const Center(
-                            child:
-                                SizedBox(
+                          color: Colors.white10,
+                          child: const Center(
+                            child: SizedBox(
                               width: 16,
                               height: 16,
-                              child:
-                                  CircularProgressIndicator(
+                              child: CircularProgressIndicator(
                                 strokeWidth: 2,
                               ),
                             ),
@@ -1330,18 +1090,15 @@ class _CatchUploadSheetState
           ],
           const SizedBox(height: 20),
           FilledButton(
-            onPressed:
-                _selectedImages.isEmpty
-                    ? null
-                    : () => Navigator.pop(
-                          context,
-                          _CatchUploadResult(
-                            images:
-                                _selectedImages,
-                            preyType:
-                                _preyType,
-                          ),
-                        ),
+            onPressed: _selectedImages.isEmpty
+                ? null
+                : () => Navigator.pop(
+                      context,
+                      _CatchUploadResult(
+                        images: _selectedImages,
+                        preyType: _preyType,
+                      ),
+                    ),
             child: Text(
               tr('upload_photos_button'),
             ),
